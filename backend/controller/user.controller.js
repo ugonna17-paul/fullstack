@@ -1,4 +1,4 @@
-const usermodel = require("../model/user.model")
+const { usermodel, ProductModel } = require("../model/user.model")
 const bcrypt = require("bcryptjs")
 const jwt = require("jsonwebtoken")
 const MailVerification = require("../utils/nodemailer")
@@ -14,7 +14,7 @@ const userSignup = async (req, res) => {
         }
         let newuser
         const hashedPassword = await bcrypt.hash(password, 10)
-        const link = `http://localhost:8005/user/verify/email/${email}`
+        const link = `https://fullstack-wull.onrender.com/user/verify/email/${email}`
         const mailsent = await MailVerification(email, username, link)
         if (mailsent) {
             newuser = await usermodel.create({
@@ -102,36 +102,58 @@ const verifyemail = async (req, res) => {
 }
 
 
-const UpdateProfile = async (req, res) =>{
-  try {
-    console.log(req.user);
-
-    const {image} = req.body 
-    if (!image) {
-     return res.status(400).json({message:"Invalid image", status:false})    
-    }
-    const uploaded =  await cloudinary.uploader.upload(image)
-    console.log(uploaded.secure_url);
-    if (uploaded) {
-     const user =   await usermodel.findByIdAndUpdate(
-        req.user.id,
-        {$set:{profilepicture:uploaded.secure_url}},
-        {new:true}
-        )
-     return res.status(200).json({message:"profile image upload successful", status:true, user})    
-    }
-     return res.status(403).json({message:"unable to upload image", status:false})    
-  } catch (error) {
-     return res.status(500).json({message:error.message, status:false})
-  }
-}
-
-const UploadProduct = async (req, res) =>{
+const UpdateProfile = async (req, res) => {
     try {
-        
+        console.log(req.user);
+
+        const { image } = req.body
+        if (!image) {
+            return res.status(400).json({ message: "Invalid image", status: false })
+        }
+        const uploaded = await cloudinary.uploader.upload(image)
+        console.log(uploaded.secure_url);
+        if (uploaded) {
+            const user = await usermodel.findByIdAndUpdate(
+                req.user.id,
+                { $set: { profilepicture: uploaded.secure_url } },
+                { new: true }
+            )
+            return res.status(200).json({ message: "profile image upload successful", status: true, user })
+        }
+        return res.status(403).json({ message: "unable to upload image", status: false })
     } catch (error) {
-        
+        return res.status(500).json({ message: error.message, status: false })
+    }
+}
+const UploadProduct = async (req, res) => {
+    try {
+        const { productName, price, image } = req.body
+        console.log(req.body);
+
+
+        if (!productName || !price || !image) {
+            return res.status(400).json({
+                message: "Product name, image and price are required", status: false
+            })
+        }
+
+        const uploaded = await cloudinary.uploader.upload(image)
+         console.log(uploaded.secure_url);
+
+         if (!uploaded) {
+            return res.status (403).json({ message: "Unable to Upload Image", status: false})
+         }
+
+        const product = await ProductModel.create({
+            productName,
+            price,
+            productPic: uploaded.secure_url
+        })
+
+        return res.status(200).json({ message: "Product Uploaded Successfully", status: true, product: product })
+    } catch (error) {
+        return res.status(500).json({ message: error.message, status: false })
     }
 }
 
-module.exports = { userSignup, userLogin, verifytoken, verifyemail, UpdateProfile }
+module.exports = { userSignup, userLogin, verifytoken, verifyemail, UpdateProfile, UploadProduct }

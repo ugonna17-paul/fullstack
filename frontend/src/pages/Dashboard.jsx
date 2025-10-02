@@ -251,7 +251,7 @@ const Dashboard = () => {
     const token = localStorage.getItem("auth_token")
     const navigate = useNavigate()
     useEffect(() => {
-        axios.get("http://localhost:8005/user/verify/token", {
+        axios.get("https://fullstack-wull.onrender.com/user/verify/token", {
             headers: {
                 "Authorization": `bearer ${token}`
             }
@@ -281,7 +281,7 @@ const Dashboard = () => {
     }
 
     const Uploadimage = () => {
-        axios.patch("http://localhost:8005/user/upload/profile", { image }, {
+        axios.patch("https://fullstack-wull.onrender.com/user/upload/profile", { image }, {
             headers: {
                 "Authorization": `bearer ${token}`
             }
@@ -313,21 +313,7 @@ const Dashboard = () => {
                 <img style={{ width: "200px", height: "200px" }} src={user && user.profilepicture} alt="" />
             </div>
 
-            <div style={{width: "300px", margin: "auto", border: "1px solid #000000", padding: '20px'}}>
-                <h2>Upload A product</h2>
-                <form action="">
-                    <input type="text" name="" id="" placeholder='Enter Product name'/>
-                    <br />
-                    <br />
-                    <input type="text" name="" id="" placeholder='Enter Product price'/>
-                   <br />
-                   <br />
-
-                   <input type="file" />
-                
-                <button>Submit</button>
-                </form>
-            </div>
+           
 
         </>
     )

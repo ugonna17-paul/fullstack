@@ -22,7 +22,7 @@ export const Signup = () => {
     }
 
     const Signup = () =>{
-          axios.post("http://localhost:8005/user/signup", details)
+          axios.post("https://fullstack-wull.onrender.com/user/signup", details)
           .then((res) =>{
                 console.log(res);
                 toast.success(res.data?.message, {

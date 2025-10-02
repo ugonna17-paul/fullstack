@@ -20,7 +20,7 @@ const Login = () => {
 
   const login = () => {
     setLoading(true); // start loading
-    axios.post("http://localhost:8005/user/login", logDetails)
+    axios.post("https://fullstack-wull.onrender.com/user/login", logDetails)
       .then((res) => {
         localStorage.setItem("auth_token", res.data.token);
         toast.success(res.data?.message, { autoClose: 2000 });

@@ -1,5 +1,5 @@
 const jwt = require("jsonwebtoken")
-const usermodel = require("../model/user.model")
+const {usermodel, ProductModel} = require("../model/user.model")
 
 const Authtoken = async (req, res, next) => {
     try {
